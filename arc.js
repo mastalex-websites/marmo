@@ -6,6 +6,8 @@
   const stage = arc.querySelector('.arc-stage');
   const probe = arc.querySelector('.arc-probe');
   const photos = [...arc.querySelectorAll('.arc-source img')].map(img => img.getAttribute('src'));
+  const words = [...arc.querySelectorAll('.arc-words li')];
+  let shownWord = 0;
   if (!photos.length) return;
 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -85,6 +87,15 @@
       const shift = Math.round(s / N) * N;
       s -= shift;
       T -= shift;
+    }
+
+    if (words.length) {
+      const w = mod(Math.round(s), words.length);
+      if (w !== shownWord) {
+        words[shownWord].classList.remove('on');
+        words[w].classList.add('on');
+        shownWord = w;
+      }
     }
 
     const le = reduce ? 1 : 1 - Math.exp(-12 * dt);
